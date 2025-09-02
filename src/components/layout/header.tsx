@@ -59,7 +59,7 @@ export default function Header() {
       <div className="bg-primary text-primary-foreground text-sm">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-10">
           <p className='hidden md:block'>
-            Kalyankari Softnet Pvt. Ltd. Is One Of The Premium Website Building Company In Your Area !!
+            LogikSutra AI Is One Of The Premium Website Building Company In Your Area !!
           </p>
           <Link href="#" className="flex items-center gap-2 hover:text-accent">
             Join With Us <ArrowRight className="h-4 w-4" />
@@ -75,7 +75,7 @@ export default function Header() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link href="/" className="flex items-center">
-              <Image src="/kalyankari-logo.png" alt="Kalyankari" width={180} height={45} className='brightness-0 invert'/>
+              <Image src="/kalyankari-logo.png" alt="LogikSutra AI" width={180} height={45} className='brightness-0 invert'/>
             </Link>
 
             <nav className="hidden lg:flex items-center space-x-6">

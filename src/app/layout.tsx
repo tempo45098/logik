@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Kalyankari Softnet - Empowering Innovation',
-  description: 'Kalyankari Softnet Pvt. Ltd. is a premium website building company dedicated to providing innovative software solutions.',
+  title: 'LogikSutra AI - Empowering Innovation',
+  description: 'LogikSutra AI is a premium website building company dedicated to providing innovative software solutions.',
 };
 
 export default function RootLayout({

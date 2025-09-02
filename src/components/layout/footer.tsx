@@ -12,10 +12,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <Image src="/kalyankari-logo.png" alt="Kalyankari" width={150} height={40} />
+              <Image src="/kalyankari-logo.png" alt="LogikSutra AI" width={150} height={40} />
             </Link>
             <p className="mt-4 text-sm text-primary-foreground/80">
-              Kalyankari Softnet Pvt. Ltd. is a premium website building company dedicated to providing innovative software solutions.
+              LogikSutra AI is a premium website building company dedicated to providing innovative software solutions.
             </p>
             <div className="flex space-x-4 mt-6">
               <Link href="#"><Facebook className="w-5 h-5 hover:text-accent" /></Link>
@@ -43,7 +43,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <span className="w-6 text-accent">E:</span>
-                <a href="mailto:info@kalyankarisoftnet.com" className="hover:text-accent">info@kalyankarisoftnet.com</a>
+                <a href="mailto:info@logiksutra.ai" className="hover:text-accent">info@logiksutra.ai</a>
               </li>
               <li className="flex items-center">
                 <span className="w-6 text-accent">P:</span>
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/60">
-          <p>&copy; {year} Kalyankari Softnet Pvt. Ltd. All Rights Reserved.</p>
+          <p>&copy; {year} LogikSutra AI. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

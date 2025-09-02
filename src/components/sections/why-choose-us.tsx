@@ -16,7 +16,7 @@ export default function WhyChooseUs() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
-            <h2 className="text-4xl font-extrabold text-primary font-headline tracking-tight sm:text-5xl">Why Choose Kalyankari Softnet?</h2>
+            <h2 className="text-4xl font-extrabold text-primary font-headline tracking-tight sm:text-5xl">Why Choose LogikSutra AI?</h2>
             <p className="mt-6 text-lg text-foreground/80">
               We are a team of passionate developers, designers, and strategists dedicated to delivering exceptional digital products. Our commitment to innovation and quality ensures that we provide our clients with solutions that are not only effective but also future-proof.
             </p>
@@ -33,7 +33,7 @@ export default function WhyChooseUs() {
             <div className="aspect-w-4 aspect-h-3 rounded-lg overflow-hidden shadow-2xl">
               <Image
                 src="https://picsum.photos/800/600?random=team"
-                alt="Kalyankari Softnet Team"
+                alt="LogikSutra AI Team"
                 width={800}
                 height={600}
                 data-ai-hint="team collaboration"
