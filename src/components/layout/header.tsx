@@ -3,17 +3,37 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X, ChevronRight, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About Us' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#career', label: 'Career' },
-  { href: '#services', label: 'Service', hasChevron: true },
-  { href: '#contact', label: 'Contact Us' },
+  { href: '/', label: 'Home' },
+  { href: '/#about', label: 'About Us' },
+  { href: '/#portfolio', label: 'Portfolio' },
+  { href: '/#career', label: 'Career' },
+  { 
+    label: 'Service', 
+    hasDropdown: true,
+    dropdownItems: [
+        { href: '/services/web-designing', label: 'Web Designing' },
+        { href: '/services/web-development', label: 'Web Development' },
+        { href: '/services/ai-powered-chatbots', label: 'AI-Powered Chatbots' },
+        { href: '/services/e-commerce', label: 'E-Commerce' },
+        { href: '/services/cloud-services', label: 'Cloud Services' },
+        { href: '/services/devops-services', label: 'Devops Services' },
+        { href: '/services/custom-ai-development', label: 'Custom AI Development' },
+        { href: '/services/app-development', label: 'App Development' },
+    ]
+  },
+  { href: '/#contact', label: 'Contact Us' },
 ];
 
 function WhatsappIcon() {
@@ -80,17 +100,38 @@ export default function Header() {
 
             <nav className="hidden lg:flex items-center space-x-6">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "flex items-center text-primary-foreground/80 hover:text-accent transition-colors font-medium",
-                    link.href === '#home' && 'text-accent'
-                  )}
-                >
-                  {link.label}
-                  {link.hasChevron && <ChevronRight className="h-4 w-4 ml-1" />}
-                </a>
+                 link.hasDropdown ? (
+                    <DropdownMenu key={link.label}>
+                      <DropdownMenuTrigger asChild>
+                         <a
+                          className={cn(
+                            "flex items-center text-primary-foreground/80 hover:text-accent transition-colors font-medium cursor-pointer"
+                          )}
+                        >
+                          {link.label}
+                          <ChevronDown className="h-4 w-4 ml-1" />
+                        </a>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent>
+                        {link.dropdownItems?.map((item) => (
+                          <DropdownMenuItem key={item.href} asChild>
+                            <Link href={item.href}>{item.label}</Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href!}
+                      className={cn(
+                        "flex items-center text-primary-foreground/80 hover:text-accent transition-colors font-medium",
+                        link.href === '/' && 'text-accent'
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  )
               ))}
             </nav>
 
@@ -119,18 +160,43 @@ export default function Header() {
           <div className="lg:hidden pb-4 absolute top-20 left-0 w-full bg-primary/90 backdrop-blur-lg border-b border-primary-foreground/20">
             <nav className="flex flex-col items-center space-y-4 pt-4">
               {navLinks.map((link) => (
-                <a
+                link.hasDropdown ? (
+                    <div key={link.label} className="text-center">
+                         <a
+                            onClick={(e) => {
+                                const submenu = e.currentTarget.nextElementSibling;
+                                if(submenu) {
+                                    submenu.classList.toggle('hidden');
+                                }
+                            }}
+                            className={cn(
+                                "flex items-center text-lg text-primary-foreground/80 hover:text-accent transition-colors font-medium cursor-pointer"
+                            )}
+                            >
+                            {link.label}
+                            <ChevronDown className="h-4 w-4 ml-1" />
+                        </a>
+                        <div className="hidden flex-col items-center space-y-2 mt-2">
+                            {link.dropdownItems?.map((item) => (
+                                <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="text-primary-foreground/80 hover:text-accent text-base">
+                                    {item.label}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                ) : (
+                <Link
                   key={link.href}
-                  href={link.href}
+                  href={link.href!}
                   onClick={() => setIsOpen(false)}
                    className={cn(
                     "flex items-center text-lg text-primary-foreground/80 hover:text-accent transition-colors font-medium",
-                    link.href === '#home' && 'text-accent'
+                    link.href === '/' && 'text-accent'
                   )}
                 >
                   {link.label}
-                  {link.hasChevron && <ChevronRight className="h-4 w-4 ml-1" />}
-                </a>
+                </Link>
+                )
               ))}
               <div className="flex flex-col items-center gap-4 mt-4">
                  <Button asChild className='rounded-full bg-accent hover:bg-accent/90 text-accent-foreground'>
